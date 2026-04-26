@@ -1,60 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOM Manipulation</title>
+    <title>DOM Manipulation Assignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        section {
+            background: #fff;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            font-size: 1.2em;
+            color: #3498db;
+        }
+        .container-box {
+            width: 200px;
+            height: 100px;
+            border: 2px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        #box {
+            width: 100px;
+            height: 50px;
+            background-color: #eee;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        input {
+            padding: 8px;
+            margin-right: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .result-text {
+            font-weight: bold;
+            color: #e67e22;
+        }
+        .highlight {
+            padding: 5px;
+        }
+    </style>
 </head>
-
 <body>
-    <!-- <p id="message"></p>
-    <input type="text" id="nameInput" placeholder="Enter your name">
-<button onclick="showName()">Submit</button>
-<div id="result"></div> -->
-    <!-- <section id="container" style="width:200px; height:100px; border:1px solid black;">
-  This is the container
-</section>
-<button onclick="changeColor()">Change Color</button> -->
-    <!-- <h1 id="mainTitle">Hello World</h1> -->
-    <!-- <input type="number" id="num1" placeholder="Enter a number">
-<button onclick="showNumber()">Show Number</button>
-<p id="output"></p> -->
-    <!-- <button class="submit-btn">Submit</button> -->
-    <!-- <input id="first" type="number" placeholder="Enter first number">
-<input id="second" type="number" placeholder="Enter second number">
-<button id="calcBtn">Add</button>
-<p>Result: <span id="sum"></span></p> -->
-    <!-- <p class="description">Old text here...</p> -->
-    <!-- <div id="box">This is a Box</div> -->
-    <!-- <input type="email" id="email" placeholder="Enter your email">
- <button onclick="getEmail()">Submit</button> -->
-<!-- <p id="myPara">This is a paragraph.</p> -->
-<!-- <input type="text" id="fullName" placeholder="Enter your name">
-<button onclick="showGreeting()">Submit</button>
-<div id="greeting"></div> -->
-<!-- <img id="profilePic" src="old-image.jpg" width="200"></img>
-<p class="highlight">First text</p>
-<p class="highlight">Second text</p>
-<p>Normal text</p> -->
-<!-- <input type="checkbox" id="agree"> I agree
-<p id="status"></p>
-<button onclick="checkAgreement()">Check</button> -->
-  <!-- <select id="options">
-    <option value="Apple">Apple</option>
-    <option value="Banana">Banana</option>
-    <option value="Cherry">Cherry</option>
-  </select> -->
-   <!-- <button id="showBtn">Show Date & Time</button>
-  <p id="dateTime"></p> -->
-  <!-- <p id="togglePara">This is a paragraph that will be hidden.</p>
-  <button id="hideBtn">Hide Paragraph</button> -->
-   <!-- <input type="number" id="age" placeholder="Enter your age">
-  <button id="checkBtn">Check Eligibility</button>
-  <p>Status: <span id="result"></span></p> -->
-  <input type="text" id="searchBox" placeholder="Type something...">
-  <button id="clearBtn">Clear</button>
+
+    <h1>DOM Manipulation Assignment</h1>
+
+    <section>
+        <h2>1. Change Message</h2>
+        <p id="message">Old message text</p>
+    </section>
+
+    <section>
+        <h2>2. Greeting with Name</h2>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="showName()">Submit</button>
+        <div id="result" class="result-text"></div>
+    </section>
+
+    <section>
+        <h2>3. Change Container Color</h2>
+        <div id="container" class="container-box">This is the container</div>
+        <button onclick="changeColor()">Change Color</button>
+    </section>
+
+    <section>
+        <h2>4. Change Heading Color</h2>
+        <h1 id="mainTitle">Hello World</h1>
+    </section>
+
+    <section>
+        <h2>5. Show Entered Number</h2>
+        <input type="number" id="num1" placeholder="Enter a number">
+        <button onclick="showNumber()">Show Number</button>
+        <p id="output" class="result-text"></p>
+    </section>
+
+    <section>
+        <h2>6. Event Listener Log</h2>
+        <button class="submit-btn">Click me to log</button>
+    </section>
+
+    <section>
+        <h2>7. Addition Calculator</h2>
+        <input id="first" type="number" placeholder="Number 1">
+        <input id="second" type="number" placeholder="Number 2">
+        <button id="calcBtn">Add</button>
+        <p>Result: <span id="sum" class="result-text"></span></p>
+    </section>
+
+    <section>
+        <h2>8. Update Description</h2>
+        <p class="description">Old text here...</p>
+    </section>
+
+    <section>
+        <h2>9. Resize and Color Box</h2>
+        <div id="box">Target Box</div>
+    </section>
+
+    <section>
+        <h2>10. Log Email</h2>
+        <input type="email" id="email" placeholder="Enter your email">
+        <button onclick="getEmail()">Log Email</button>
+    </section>
+
+    <section>
+        <h2>11. Font Size Update</h2>
+        <p id="myPara">This text font size will be 24px.</p>
+    </section>
+
+    <section>
+        <h2>12. Full Name Greeting</h2>
+        <input type="text" id="fullName" placeholder="Enter full name">
+        <button onclick="showGreeting()">Greet</button>
+        <div id="greeting" class="result-text"></div>
+    </section>
+
+    <section>
+        <h2>13. Change Image Source</h2>
+        <img id="profilePic" src="https://via.placeholder.com/150" width="200" alt="Profile Pic">
+    </section>
+
+    <section>
+        <h2>14. Highlight Multiple</h2>
+        <p class="highlight">Highlight One</p>
+        <p class="highlight">Highlight Two</p>
+        <p>Regular text</p>
+    </section>
+
+    <section>
+        <h2>15. Check Agreement</h2>
+        <label><input type="checkbox" id="agree"> I agree</label>
+        <button onclick="checkAgreement()">Check Status</button>
+        <p id="status" class="result-text"></p>
+    </section>
+
+    <section>
+        <h2>16. Select Options</h2>
+        <select id="options">
+            <option value="">Select a fruit</option>
+            <option value="Apple">Apple</option>
+            <option value="Banana">Banana</option>
+            <option value="Cherry">Cherry</option>
+        </select>
+        <p>Selected: <span id="selectedValue" class="result-text"></span></p>
+    </section>
+
+    <section>
+        <h2>17. Show Date & Time</h2>
+        <button id="showBtn">Show Date & Time</button>
+        <p id="dateTime" class="result-text"></p>
+    </section>
+
+    <section>
+        <h2>18. Toggle Visibility</h2>
+        <p id="togglePara">Click the button to hide me!</p>
+        <button id="hideBtn">Hide Paragraph</button>
+    </section>
+
+    <section>
+        <h2>19. Eligibility Check</h2>
+        <input type="number" id="age" placeholder="Enter your age">
+        <button id="checkBtn">Check Eligibility</button>
+        <p>Status: <span id="eligibilityResult" class="result-text"></span></p>
+    </section>
+
+    <section>
+        <h2>20. Clear Search Box</h2>
+        <input type="text" id="searchBox" placeholder="Type something...">
+        <button id="clearBtn">Clear</button>
+    </section>
+
     <script src="scripts.js"></script>
 </body>
-
 </html>
